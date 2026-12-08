@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="noindex,nofollow" name="robots"/>
+  <title>
+   Vineeth | Admin
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="admin.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main class="admin-shell">
+   <h1>
+    VINEETH. ADMIN
+   </h1>
+   <p id="status" role="status">
+   </p>
+   <form class="glass tile" hidden="" id="login">
+    <h2>
+     Sign in
+    </h2>
+    <label>
+     Email
+     <input autocomplete="username" id="email" required="" type="email"/>
+    </label>
+    <label>
+     Password
+     <input autocomplete="current-password" id="password" required="" type="password"/>
+    </label>
+    <button class="pill light">
+     Sign in
+    </button>
+   </form>
+   <section hidden="" id="dashboard">
+    <button class="pill glass" id="logout">
+     Sign out
+    </button>
+    <form class="glass tile" id="editor">
+     <h2>
+      Add or edit video
+     </h2>
+     <label>
+      YouTube link
+      <input id="url" required=""/>
+     </label>
+     <label>
+      Project title
+      <input id="title" maxlength="150" required=""/>
+     </label>
+     <label>
+      Category
+      <select id="category">
+      </select>
+     </label>
+     <label>
+      Display order
+      <input id="order" max="99999" min="0" required="" type="number" value="1"/>
+     </label>
+     <label class="check">
+      <input checked="" id="published" type="checkbox"/>
+      Published
+     </label>
+     <div class="actions">
+      <button class="pill light">
+       Save project
+      </button>
+      <button class="pill glass" id="reset" type="button">
+       Clear
+      </button>
+     </div>
+    </form>
+    <button class="pill glass" id="seed">
+     Import initial six projects (empty database only)
+    </button>
+    <h2>
+     Manage videos
+    </h2>
+    <div id="items">
+    </div>
+   </section>
+  </main>
+  <script src="admin.js" type="module">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,43 @@
+.admin-shell {
+    width: min(760px, 92%);
+    margin: 50px auto;
+}
+.admin-shell h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+.admin-shell form {
+    margin: 25px 0;
+}
+.admin-shell label {
+    display: grid;
+    gap: 6px;
+    margin: 15px 0;
+}
+.admin-shell input, .admin-shell select {
+    background: #17181d;
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    width: 100%;
+}
+.admin-shell .check {
+    display: flex;
+    align-items: center;
+}
+.check input {
+    width: auto;
+}
+.admin-item {
+    margin: 12px 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.admin-item strong {
+    flex: 1;
+}
+[hidden] {
+    display: none !important;
+}
