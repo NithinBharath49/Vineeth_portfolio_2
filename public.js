@@ -177,3 +177,24 @@ function scheduleZoom() {
 addEventListener('scroll', scheduleZoom, { passive: true });
 addEventListener('resize', scheduleZoom);
 prepareWalk();
+
+
+
+// Start at the home section on a fresh visit
+
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+window.addEventListener("load", function () {
+    if (!window.location.hash ||
+        window.location.hash === "#home") {
+
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant"
+        });
+    }
+});
+
