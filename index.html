@@ -8,6 +8,44 @@
    Vineeth | Video Editor &amp; Motion Designer
   </title>
   <link href="style.css" rel="stylesheet"/>
+  
+<style>
+    html.initial-loading {
+        scroll-behavior: auto !important;
+        overflow-anchor: none;
+    }
+</style>
+
+<script>
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+    }
+
+    if (!location.hash || location.hash === "#home") {
+
+        document.documentElement.classList.add(
+            "initial-loading"
+        );
+
+        window.addEventListener("load", function () {
+
+            window.scrollTo(0, 0);
+
+            requestAnimationFrame(function () {
+
+                window.scrollTo(0, 0);
+
+                document.documentElement.classList.remove(
+                    "initial-loading"
+                );
+
+            });
+
+        }, { once: true });
+
+    }
+</script>
+
  </head>
  <body>
   <header class="nav glass">
