@@ -622,3 +622,534 @@ html {
     .walk-preview { transform: none; }
     .project-grid .project:hover { transform: none; }
 }
+
+
+
+/* ========================================
+   PREMIUM CINEMATIC HERO BACKGROUND
+   ======================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 5;
+}
+
+.cinematic-hero {
+    position: relative;
+    min-height: 600px;
+    isolation: isolate;
+    overflow: hidden;
+    background: transparent;
+}
+
+.cinematic-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(75, 115, 145, 0.24),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 30% 55%,
+            rgba(180, 125, 65, 0.10),
+            transparent 50%
+        ),
+        #08090b;
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 45%,
+        transparent 100%
+    );
+}
+
+
+/* CINEMATIC AMBIENT GLOW */
+
+.cinematic-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: 5%;
+    right: -5%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(120, 175, 210, 0.22),
+        transparent 70%
+    );
+
+    filter: blur(45px);
+
+    animation:
+        cinematicGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicGlow {
+
+    from {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: scale(1.15);
+    }
+
+}
+
+
+/* FLOATING LIQUID GLASS FILM FRAMES */
+
+.film-gallery {
+    position: absolute;
+    top: 8%;
+    left: -8%;
+    width: 115%;
+    height: 240px;
+    perspective: 1000px;
+}
+
+.film-frame {
+    position: absolute;
+    width: 155px;
+    height: 190px;
+    padding: 24px 9px;
+    border-radius: 12px;
+
+    border: 1px solid rgba(220, 235, 255, 0.55);
+
+    background: linear-gradient(
+        145deg,
+        rgba(230, 240, 255, 0.25),
+        rgba(255, 255, 255, 0.04),
+        rgba(170, 190, 220, 0.20)
+    );
+
+    box-shadow:
+        inset 0 0 10px rgba(255, 255, 255, 0.15),
+        0 0 18px rgba(140, 190, 230, 0.15),
+        0 20px 35px rgba(0, 0, 0, 0.65);
+
+    animation:
+        filmFloat 7s ease-in-out infinite alternate;
+}
+
+.film-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+
+    filter:
+        brightness(0.75)
+        saturate(0.65)
+        contrast(1.15);
+}
+
+
+/* FILM STRIP PERFORATIONS */
+
+.film-frame::before,
+.film-frame::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 9px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #090b0e 0px,
+        #090b0e 9px,
+        transparent 9px,
+        transparent 18px
+    );
+
+    border-radius: 2px;
+}
+
+.film-frame::before {
+    top: 8px;
+}
+
+.film-frame::after {
+    bottom: 8px;
+}
+
+
+/* INDIVIDUAL FILM FRAME POSITIONS */
+
+.frame-one {
+    left: 0%;
+    top: 65px;
+    --rotation: -22deg;
+    --scale: 0.75;
+    opacity: 0.45;
+    animation-delay: -2s;
+}
+
+.frame-two {
+    left: 19%;
+    top: 35px;
+    --rotation: -16deg;
+    --scale: 0.90;
+    opacity: 0.7;
+    animation-delay: -4s;
+}
+
+.frame-three {
+    left: 38%;
+    top: 5px;
+    --rotation: -12deg;
+    --scale: 1.05;
+
+    box-shadow:
+        0 0 25px rgba(220, 175, 115, 0.28),
+        0 20px 40px rgba(0, 0, 0, 0.65);
+}
+
+.frame-four {
+    left: 58%;
+    top: -15px;
+    --rotation: -8deg;
+    --scale: 1.10;
+    opacity: 0.85;
+    animation-delay: -3s;
+}
+
+.frame-five {
+    left: 80%;
+    top: -30px;
+    --rotation: -5deg;
+    --scale: 1.15;
+    opacity: 0.55;
+    animation-delay: -5s;
+}
+
+@keyframes filmFloat {
+
+    from {
+        transform:
+            translateY(0)
+            rotateY(var(--rotation))
+            scale(var(--scale));
+    }
+
+    to {
+        transform:
+            translateY(-18px)
+            rotateY(var(--rotation))
+            scale(var(--scale));
+    }
+
+}
+
+
+/* CINEMATIC EDITING TIMELINE */
+
+.editing-panel {
+    position: absolute;
+    top: 43%;
+    left: -12%;
+    width: 115%;
+    padding: 15px;
+    overflow: hidden;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        150deg,
+        rgba(24, 32, 42, 0.95),
+        rgba(8, 12, 17, 0.85)
+    );
+
+    border: 1px solid rgba(180, 210, 235, 0.25);
+
+    box-shadow:
+        0 0 35px rgba(90, 160, 210, 0.12),
+        0 30px 60px rgba(0, 0, 0, 0.75);
+
+    transform:
+        perspective(1000px)
+        rotateY(-18deg)
+        rotateZ(-7deg);
+
+    opacity: 0.85;
+}
+
+.editing-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #a8c7dd;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.timeline-ruler {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 5px 12px 35px;
+    color: #8596a8;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+.editing-track {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 48px;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid #ffffff10;
+}
+
+.track-label {
+    flex: 0 0 30px;
+    font-family: monospace;
+    font-size: 12px;
+    color: #8d9ba8;
+}
+
+.effect-clip {
+    flex: 1;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #60577e;
+    border: 1px solid #a69ac5;
+    color: #ddd7ef;
+    font-size: 10px;
+}
+
+.video-clip {
+    flex: 1;
+    height: 42px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid #739db7;
+}
+
+.video-clip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75);
+}
+
+
+/* AUDIO WAVEFORM EFFECT */
+
+.audio-wave {
+    flex: 1;
+    height: 34px;
+    border-radius: 4px;
+    border: 1px solid #477e85;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(120, 220, 215, 0.65) 4px,
+            transparent 6px
+        ),
+        linear-gradient(
+            180deg,
+            #143438,
+            #28545a,
+            #143438
+        );
+
+    background-size: 100% 100%;
+}
+
+
+/* ANIMATED TIMELINE PLAYHEAD */
+
+.editing-playhead {
+    position: absolute;
+    top: 45px;
+    bottom: 8px;
+    left: 15%;
+    width: 2px;
+
+    background: #b9edff;
+
+    box-shadow:
+        0 0 8px #8edcff,
+        0 0 20px #8edcff;
+
+    animation:
+        editingPlayhead 9s linear infinite;
+}
+
+.editing-playhead::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -5px;
+
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid #b9edff;
+}
+
+@keyframes editingPlayhead {
+
+    from {
+        left: 15%;
+    }
+
+    to {
+        left: 95%;
+    }
+
+}
+
+
+/* CINEMATIC LIGHT STREAK */
+
+.cinematic-light {
+    position: absolute;
+    top: 32%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(180, 220, 255, 0.65),
+        transparent
+    );
+
+    box-shadow: 0 0 20px #8dc8ff;
+
+    transform: rotate(-12deg);
+
+    opacity: 0.5;
+}
+
+
+/* ORIGINAL VINEETH PORTRAIT */
+
+.cinematic-hero .portrait {
+    position: relative;
+    z-index: 2;
+    width: min(95%, 490px);
+    max-height: 650px;
+    height: auto;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 18px rgba(155, 190, 220, 0.15))
+        drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+}
+
+
+/* TABLET AND MOBILE RESPONSIVENESS */
+
+@media (max-width: 800px) {
+
+    .cinematic-hero {
+        min-height: 450px;
+    }
+
+    .film-gallery {
+        top: 8%;
+        height: 180px;
+    }
+
+    .film-frame {
+        width: 110px;
+        height: 145px;
+    }
+
+    .editing-panel {
+        top: 45%;
+        width: 115%;
+    }
+
+    .cinematic-hero .portrait {
+        width: min(90%, 400px);
+        max-height: 480px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cinematic-hero {
+        min-height: 370px;
+    }
+
+    .film-frame {
+        width: 85px;
+        height: 115px;
+        padding: 20px 6px;
+    }
+
+    .editing-panel {
+        padding: 8px;
+    }
+
+    .editing-toolbar {
+        font-size: 8px;
+    }
+
+    .editing-track {
+        height: 32px;
+    }
+
+    .video-clip {
+        height: 28px;
+    }
+
+    .audio-wave {
+        height: 24px;
+    }
+
+    .cinematic-hero .portrait {
+        max-height: 390px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .film-frame {
+        animation: none;
+        transform:
+            rotateY(var(--rotation))
+            scale(var(--scale));
+    }
+
+    .cinematic-glow,
+    .editing-playhead {
+        animation: none;
+    }
+
+}
+
